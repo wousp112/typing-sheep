@@ -1,12 +1,15 @@
 # typing-sheep 打字小羊
 
+- **想直接用**：下载 [Windows 安装包](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-windows.zip)或 [Mac 安装包](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-mac.zip)，解压，打开里面的 `Sheep.exe` 或 `桌面小羊.app`。
+- **想让 AI 帮你做一只**（Windows 电脑）：在 AI 工具里选这个仓库里的 [`小羊`](小羊) 文件夹，照 [`三句话.md`](三句话.md) 一句一句发，做完一句再发下一句。
+
 ![小羊坐在桌面上，跟着打字敲键盘，毛越来越长，剪毛，戴上围巾，被拎起来甩](docs/demo.gif)
 
 住在电脑桌面上的小羊。你打字，它跟着敲键盘，毛越长越长，长够了就能剪。
 
 ## 三步装好
 
-1. 在 [Releases](../../releases) 下载压缩包：Windows 下 `typing-sheep-windows.zip`，Mac 下 `typing-sheep-mac.zip`
+1. 下载压缩包：Windows 下 [`typing-sheep-windows.zip`](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-windows.zip)，Mac 下 [`typing-sheep-mac.zip`](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-mac.zip)
 2. 解压
 3. 双击 `Sheep.exe`（Windows）或 `桌面小羊.app`（Mac）
 
@@ -48,7 +51,7 @@
 
 ## 让 AI 帮你做一只
 
-不想用现成的，可以让 AI 工具在你自己的 Windows 电脑上做一只简单版。下载 `typing-sheep-diy.zip`，解压，让 AI 打开里面的 `小羊` 文件夹，照 `三句话.md` 一句一句发。
+不想用现成的，可以让 AI 工具在你自己的 Windows 电脑上做一只简单版。把这个仓库下载到桌面，让 AI 打开里面的 [`小羊`](小羊) 文件夹，照 [`三句话.md`](三句话.md) 一句一句发。只想下这一部分，用 [`typing-sheep-diy.zip`](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-diy.zip)，内容一样。
 
 用真豆包试过一次（2026-12-23，豆包电脑版，“豆包工作”里的本地电脑模式，Windows Server 2022 云电脑）。三句话都是一次做成，没有补话，用时 5 分 46 秒、5 分 53 秒、6 分 44 秒。编译和自测时它会弹框问，要点“允许一次”，三句一共点了 5 次。Windows 11 和别的豆包版本没试过。
 
