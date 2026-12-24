@@ -1,7 +1,7 @@
 # typing-sheep 打字小羊
 
 - **想直接用**：下载 [Windows 安装包](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-windows.zip)或 [Mac 安装包](https://github.com/wousp112/typing-sheep/releases/latest/download/typing-sheep-mac.zip)，解压，打开里面的 `Sheep.exe` 或 `桌面小羊.app`。
-- **有电脑版豆包**：切到“豆包工作”，输入框下面选“本地电脑”，把这一句发给它，弹框就点“允许一次”：
+- **有电脑版豆包**（Windows 电脑）：切到“豆包工作”，输入框下面选“本地电脑”，把这一句发给它，弹框就点“允许一次”：
 
   ```
   把 GitHub 上的 wousp112/typing-sheep 整个下到桌面，帮我跑起来，再建个桌面快捷方式
