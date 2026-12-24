@@ -202,7 +202,7 @@ class Pet {
         if (nightT > nextLamb && lambs.Count < 24) { lambs.Add(nightT); nextLamb = nightT + M.Mix(0.95, 0.36, M.Cl(lambs.Count / 14.0)); }
         const double F = -70, V = 560, End = 1160; List<Item> r = new List<Item>(); bool all = lambs.Count == 24; int on = 0; Item g = new Item("栅栏", F - 75, 690 - 128); g.A = M.Cl(Math.Min(nightT / 0.25, all ? (lambs[23] + 2.2 - nightT) / 0.3 : 1)); g.Flip = NearLeft; r.Add(g);
         foreach (double s in lambs) {
-            double x = -720 + V * (nightT - s); if (x > End) continue; on++; double u = (x - (F - 118)) / 236; bool air = u > 0 && u < 1; if (x - V * dt < F && x >= F) Count++;
+            double x = -720 + V * (nightT - s); if (x > End) continue; on++; double u = (x - (F - 118)) / 236; bool air = u > 0 && u < 1; if (x - V * dt < F && x >= F) { Count++; if (s == lambs[0]) Sound("轻咩"); }
             Item q = new Item(air ? "跳" : "跑" + (int)(x / 95.7 * 8 + 80) % 8, x - 65, 690 - 122 - (air ? 4 * 104 * u * (1 - u) : 0)); q.A = M.Cl(Math.Min((x + 720) / 60, (End - x) / 60)); q.Flip = NearLeft; r.Add(q);
         }
         if (all && on == 0) { night = ""; nightEnd = i.Now; return o; }
@@ -284,7 +284,7 @@ namespace SheepWin {
             Rectangle a = Screen.PrimaryScreen.WorkingArea; footX = a.Right - 190 * dpi; footY = a.Bottom - 46 * dpi; double typed = 0, full = 0; bool scarf = false;
             try { string[] s = File.ReadAllText(cfg).Trim().Split(' '); footX = D(s[0]); footY = D(s[1]); size = Math.Max(0, Math.Min(4, (int)D(s[2]))); mute = s[3] == "1"; typed = D(s[4]); if (s.Length > 5) full = D(s[5]); if (s.Length > 6) scarf = s[6] == "1"; } catch { }
             list = new Lists(art); pet = new Pet(list.Levels, list.Keys, list.Paws, list.Segs, typed); pet.Scarf = scarf; if (full > 0) pet.Full = full; saved = typed;
-            foreach (string[] q in new string[][] { new string[] { "咩", "baa.wav" }, new string[] { "噗", "puff.wav" }, new string[] { "剪毛", "shear.wav" } }) try { System.Media.SoundPlayer p = new System.Media.SoundPlayer(Path.Combine(art, q[1])); p.Load(); sounds[q[0]] = p; } catch { }
+            foreach (string[] q in new string[][] { new string[] { "咩", "baa.wav" }, new string[] { "轻咩", "baa_soft.wav" }, new string[] { "噗", "puff.wav" }, new string[] { "剪毛", "shear.wav" } }) try { System.Media.SoundPlayer p = new System.Media.SoundPlayer(Path.Combine(art, q[1])); p.Load(); sounds[q[0]] = p; } catch { }
             pet.Sound = delegate(string n) { if (!mute && sounds.ContainsKey(n)) sounds[n].Play(); };
             menu.Opening += delegate { N.SetForegroundWindow(Handle); FillMenu(); }; FillMenu();
             Keep(); lastTime = Last(); lastCur = Cursor.Position;

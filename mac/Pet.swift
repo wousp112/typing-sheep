@@ -238,7 +238,7 @@ final class Pet {
         if nightT > nextLamb && lambs.count < 24 { lambs.append(nightT); nextLamb = nightT + mix(0.95, 0.36, cl(Double(lambs.count) / 14)) }
         var back: [Item] = [], on = 0; let F = -70.0, V = 560.0, end = 1160.0; back.append(Item(n: "栅栏", x: F - 75, y: 690 - 128, a: cl(min(nightT / 0.25, lambs.count == 24 ? (lambs[23] + 2.2 - nightT) / 0.3 : 1)), flip: nearLeft))
         for s in lambs {
-            let t = nightT - s, x = -720 + V * t; if x > end { continue }; on += 1; let u = (x - (F - 118)) / 236, air = u > 0 && u < 1; if x - V * dt < F && x >= F { count += 1 }
+            let t = nightT - s, x = -720 + V * t; if x > end { continue }; on += 1; let u = (x - (F - 118)) / 236, air = u > 0 && u < 1; if x - V * dt < F && x >= F { count += 1; if s == lambs[0] { sound("轻咩") } }
             let k = air ? "跳" : "跑\(Int(x / 95.7 * 8 + 80) % 8)"; back.append(Item(n: k, x: x - 65, y: 690 - 122 - (air ? 4 * 104 * u * (1 - u) : 0), a: cl(min((x + 720) / 60, (end - x) / 60)), flip: nearLeft))
         }
         if lambs.count == 24 && on == 0 { night = ""; nightEnd = i.now; return o }

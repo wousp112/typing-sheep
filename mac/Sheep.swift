@@ -100,7 +100,7 @@ final class App: NSObject, NSApplicationDelegate {
         panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = false; panel.level = .floating; panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]; panel.ignoresMouseEvents = true; panel.isReleasedWhenClosed = false
         view = Stage(self, NSRect(x: 0, y: 0, width: (ML + CW + MR) * k, height: (MT + CH + MB) * k)); panel.contentView = view
-        for (n, f) in [("咩", "baa"), ("噗", "puff"), ("剪毛", "shear")] { let s = NSSound(contentsOf: art.dir.appendingPathComponent(f + ".wav"), byReference: true); s?.volume = 0.5; sounds[n] = s }
+        for (n, f) in [("咩", "baa"), ("轻咩", "baa_soft"), ("噗", "puff"), ("剪毛", "shear")] { let s = NSSound(contentsOf: art.dir.appendingPathComponent(f + ".wav"), byReference: true); s?.volume = 0.5; sounds[n] = s }
         pet.sound = { [unowned self] n in if !mute && test == nil { sounds[n]?.stop(); sounds[n]?.play() } }
         saved = pet.typed; keys0 = count(); place(); panel.orderFrontRegardless()
         let nc = NSWorkspace.shared.notificationCenter
